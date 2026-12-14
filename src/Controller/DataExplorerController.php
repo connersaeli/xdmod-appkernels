@@ -2,7 +2,6 @@
 
 namespace CCR\Controller;
 
-use CCR\Security\Attributes\MustBeLoggedIn;
 use DataWarehouse\Access\DataExplorer;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
@@ -11,11 +10,10 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class DataExplorerController extends BaseController
 {
-    #[MustBeLoggedIn]
     #[Route('/controllers/data_explorer.php', methods: ["GET", "POST"])]
     public function index(Request $request): Response
     {
-        $user = $this->getXDUser();
+        $user = $this->authorize($request);
 
         $operation = $this->getStringParam($request, 'operation', true);
 
@@ -41,7 +39,7 @@ class DataExplorerController extends BaseController
      */
     private function getAkPlot(Request $request, $user): Response
     {
-        $m = new DataExplorer();
+        $m = new \DataWarehouse\Access\DataExplorer();
 
         $result = $m->get_ak_plot($user);
         $response = new Response($result['results']);
