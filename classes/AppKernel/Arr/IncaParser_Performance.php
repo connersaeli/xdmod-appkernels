@@ -1,5 +1,5 @@
 <?php
-namespace CCR\AppKernel;
+namespace AppKernel\Arr;
 use \SimpleXmlElement;
 
 class IncaParser_Performance

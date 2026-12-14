@@ -17,6 +17,7 @@
         "psr-4": {
             "DataWarehouse\\": "classes/DataWarehouse/",
             "AppKernel\\": "classes/AppKernel/",
+            "AppKernel\\Arr\\": "classes/AppKernel/Arr/",
             "CCR\\": "src/"
         }
     }

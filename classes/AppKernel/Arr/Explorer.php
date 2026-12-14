@@ -1,18 +1,12 @@
 <?php
 
-namespace CCR\AppKernel;
-
-//require_once __DIR__.'/../../../configuration/linker.php';
+namespace AppKernel\Arr;
 
 use CCR\DB;
 use Exception;
 use Psr\Log\LoggerInterface;
 
-//use XDUser;
-
-require_once("AppKernelInstanceData_Arr.php");
-
-class ArrExplorer implements iAppKernelExplorer
+class Explorer implements iAppKernelExplorer
 {
   // Optional PEAR::Log for logging messages
     /**
@@ -41,7 +35,7 @@ class ArrExplorer implements iAppKernelExplorer
 
   public static function factory(array $config, LoggerInterface $logger = NULL)
   {
-    return new ArrExplorer($config, $logger);
+    return new Explorer($config, $logger);
   }  // factory()
 
   // -------------------------------------------------------------------------
@@ -550,4 +544,4 @@ class ArrExplorer implements iAppKernelExplorer
 
   }  // optionsToString()
 
-}  // class ArrExplorer
+}
