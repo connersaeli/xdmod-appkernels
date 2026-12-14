@@ -16,7 +16,7 @@
     "autoload": {
         "psr-4": {
             "DataWarehouse\\": "classes/DataWarehouse/",
-            "CCR\\AppKernel\\": "classes/AppKernel/",
+            "AppKernel\\": "classes/AppKernel/",
             "CCR\\": "src/"
         }
     }
