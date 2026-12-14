@@ -167,7 +167,7 @@ class Parser implements iAppKernelParser
       throw new AppKernelException($msg, AppKernelException::UnknownType);
     }  // if ( NULL === $reporterType )
 
-    $bodyParserClass = "AppKernel\\IncaParser_" . $reporterType;
+    $bodyParserClass = "AppKernel\\Arr\\IncaParser_" . $reporterType;
     $bodyParserClassFile = "IncaParser_" . $reporterType . ".php";
     require_once($bodyParserClassFile);
 
