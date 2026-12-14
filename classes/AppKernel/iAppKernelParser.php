@@ -12,6 +12,8 @@ namespace AppKernel;
 // Explorer/Parser combination.
 // --------------------------------------------------------------------------------
 
+use AppKernel\AppKernelInstanceData;
+use AppKernel\InstanceData;
 use Psr\Log\LoggerInterface;
 
 interface iAppKernelParser

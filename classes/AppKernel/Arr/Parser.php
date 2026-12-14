@@ -1,6 +1,8 @@
 <?php
 namespace AppKernel\Arr;
 
+use AppKernel\AppKernelException;
+use AppKernel\InstanceData;
 use AppKernel\iAppKernelParser;
 use \Exception, \SimpleXmlElement;
 use libXMLError;
