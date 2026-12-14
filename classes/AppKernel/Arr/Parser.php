@@ -2,6 +2,7 @@
 namespace AppKernel\Arr;
 
 use AppKernel\AppKernelException;
+use AppKernel\AppKernelInstanceData;
 use AppKernel\InstanceData;
 use AppKernel\iAppKernelParser;
 use \Exception, \SimpleXmlElement;
