@@ -19,6 +19,9 @@
             "AppKernel\\": "classes/AppKernel/",
             "AppKernel\\Arr\\": "classes/AppKernel/Arr/",
             "CCR\\": "src/"
-        }
+        },
+	"classmap": [
+	    "classes/AppKernel.php"
+	]
     }
 }

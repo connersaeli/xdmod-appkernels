@@ -5,9 +5,6 @@
 // implement the iAppKernelParser interface and explorers must implement the
 // iAppKernelExplorer interface.
 // --------------------------------------------------------------------------------
-
-namespace CCR;
-
 class AppKernel
 {
   const PARSER_CLASS = "Parser";  // Parser class name
