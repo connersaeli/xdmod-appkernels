@@ -2,6 +2,7 @@
 
 namespace AppKernel\Arr;
 
+use AppKernel\iAppKernelExplorer;
 use CCR\DB;
 use Exception;
 use Psr\Log\LoggerInterface;

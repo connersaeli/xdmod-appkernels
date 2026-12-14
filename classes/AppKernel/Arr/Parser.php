@@ -1,5 +1,7 @@
 <?php
 namespace AppKernel\Arr;
+
+use AppKernel\iAppKernelParser;
 use \Exception, \SimpleXmlElement;
 use libXMLError;
 use Psr\Log\LoggerInterface;
