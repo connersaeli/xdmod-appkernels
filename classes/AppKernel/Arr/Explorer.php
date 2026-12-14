@@ -45,7 +45,7 @@ class Explorer implements iAppKernelExplorer
   // @throws Exception if there was an error establishing the database connection.
   // -------------------------------------------------------------------------
 
-  private function __construct(array $config, LoggerInterface $logger = NULL)
+  public function __construct(array $config, LoggerInterface $logger = NULL)
   {
     $this->add_supremm_metrix = ( isset($config['add_supremm_metrix'])
                  ? $config['add_supremm_metrix']

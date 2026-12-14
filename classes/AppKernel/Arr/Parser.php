@@ -31,7 +31,7 @@ class Parser implements iAppKernelParser
   // Private constructor so this class cannot be instantiated
   // -------------------------------------------------------------------------
 
-  private function __construct(array $config = NULL, LoggerInterface $logger)
+  public function __construct(array $config = NULL, LoggerInterface $logger)
   {
     $this->logger = $logger;
   }
