@@ -21,7 +21,8 @@
             "CCR\\": "src/"
         },
 	"classmap": [
-	    "classes/AppKernel.php"
+	    "classes/AppKernel.php",
+	    "classes/AppKernel/InstanceData.php"
 	]
     }
 }

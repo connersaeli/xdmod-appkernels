@@ -1,5 +1,10 @@
 <?php
 namespace AppKernel\Arr;
+
+use AppKernel\AppKernelException;
+use AppKernel\InstanceData;
+use AppKernel\InstanceMetric;
+use AppKernel\InstanceParameter;
 use \SimpleXmlElement;
 
 class IncaParser_Performance
