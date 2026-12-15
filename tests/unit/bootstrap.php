@@ -21,4 +21,4 @@ spl_autoload_register(
 
 // Autoloader for XDMoD classes.
 // require_once __DIR__ . '/../../configuration/linker.php';
-require_once '/usr/share/xdmod/configuration/linker.php';
+require_once $dir . '/vendor/autoload.php';
