@@ -6,8 +6,7 @@ use AppKernel\PerformanceMap;
 use AppKernel\Report;
 use CCR\DB;
 use CCR\Log;
-use CCR\Security\Attributes\CenterRelatedRequired;
-use CCR\Security\Attributes\MgrRequired;
+use CCR\Security\Helpers\Tokens;
 use DataWarehouse\Access\MetricExplorer;
 use DateTime;
 use Exception;
@@ -47,9 +46,9 @@ class AppKernelsController extends BaseController
 
     private $dbLogger;
 
-    public function __construct(LoggerInterface $logger, Environment $twig, ContainerBagInterface $parameters)
+    public function __construct(LoggerInterface $logger, Environment $twig, Tokens $tokenHelper, ContainerBagInterface $parameters)
     {
-        parent::__construct($logger, $twig, $parameters);
+        parent::__construct($logger, $twig, $tokenHelper, $parameters);
         $this->dbLogger = Log::factory('rest.logger.db', array(
             'console' => false,
             'file' => false,
@@ -279,7 +278,7 @@ class AppKernelsController extends BaseController
                 $node->leaf = (($debugMode && self::TREENODE_INSTANCE == $nodeType) ||
                     (!$debugMode && self::TREENODE_UNITS == $nodeType));
                 $results[] = $node;
-            }  // foreach ( $retval as $row )
+            }
         } else {
             $ak = new \AppKernel\InstanceData;
 
@@ -470,7 +469,7 @@ class AppKernelsController extends BaseController
             array('session_variable', 'png_inline', 'img_tag', 'png', 'svg', 'pdf')
         );
 
-        $dataset = $this->getDatasets($request, $app, true);
+        $dataset = $this->getDatasets($request, true);
         if (!$dataset['success']) {
             throw new Exception('Dataset is empty');
         }
@@ -697,10 +696,11 @@ class AppKernelsController extends BaseController
      *                              success: A boolean indicating if the call was successful.
      *                              message: A human-readable message about what occurred.
      */
-    #[MgrRequired]
     #[Route('/control_regions', methods: ["PUT"])]
     public function createOrUpdateControlRegions(Request $request, bool $update = true): Response
     {
+        $this->authorize($request, array(ROLE_ID_MANAGER));
+
         // Get an app kernel database connection.
         $db = new AppKernelDb($this->dbLogger);
 
@@ -757,10 +757,11 @@ class AppKernelsController extends BaseController
      *                              success: A boolean indicating if the call was successful.
      *                              message: A human-readable message about what occurred.
      */
-    #[MgrRequired]
     #[Route('/control_regions', methods: ['DELETE'])]
     public function deleteControlRegions(Request $request): Response
     {
+        $this->authorize($request, array(ROLE_ID_MANAGER));
+
         // Get an app kernel database connection.
         $db = new AppKernelDb($this->dbLogger);
 
@@ -838,8 +839,7 @@ class AppKernelsController extends BaseController
             $response['success'] = true;
             return $this->json($response);
         } catch (Exception $e) {
-            //i.e. setting is not saved by user so send defaults
-            return $this->getDefaultNotifications($request, $app);
+            return $this->getDefaultNotifications($request);
         }
     }
 
@@ -852,6 +852,7 @@ class AppKernelsController extends BaseController
     #[Route('/notifications', methods: ["PUT"])]
     public function putNotifications(Request $request)
     {
+        $reponse = array();
         try {
             $pdo = \CCR\DB::factory('database');
 
@@ -882,7 +883,7 @@ class AppKernelsController extends BaseController
                         ':send_report_daily' => $send_report_daily,
                         ':send_report_weekly' => $send_report_weekly,
                         ':send_report_monthly' => $send_report_monthly,
-                        ':settings' => json_encode($curent_tmp_settings)//str_replace('"',"'",json_encode($curent_tmp_settings))
+                        ':settings' => json_encode($curent_tmp_settings)
                     )
                 );
             } else {
@@ -896,7 +897,7 @@ class AppKernelsController extends BaseController
                         ':send_report_daily' => $send_report_daily,
                         ':send_report_weekly' => $send_report_weekly,
                         ':send_report_monthly' => $send_report_monthly,
-                        ':settings' => json_encode($curent_tmp_settings)//str_replace('"',"'",json_encode($curent_tmp_settings))
+                        ':settings' => json_encode($curent_tmp_settings)
                     )
                 );
             }
@@ -1166,7 +1167,6 @@ class AppKernelsController extends BaseController
             $all_app_kernels = $ak_db->getUniqueAppKernels();
             $returnData = array();
             foreach ($all_app_kernels as $app_kernel) {
-                //print_r($app_kernel);
                 if ($app_kernel->end_ts > $start_ts) {
                     $returnData[] = array('name' => $app_kernel->name,
                         'id' => 'app_kernel_' . $app_kernel->id,
@@ -1283,7 +1283,7 @@ class AppKernelsController extends BaseController
                 }
                 break;
             case self::TREENODE_APPKERNEL:
-                $node['text'] = $record['ak_name'];/*.' '.date('Y-m-d',$record['start_ts']).' '.date('Y-m-d', $record['end_ts'])*/
+                $node['text'] = $record['ak_name'];
                 $node['ak_id'] = $record['ak_def_id'];
                 if ($resource_first) {
                     $node['resource_id'] = $record['resource_id'];
@@ -1342,7 +1342,7 @@ class AppKernelsController extends BaseController
      * @return array                      An associative array of app kernel
      *                                    IDs to app kernels.
      */
-    private function getAppKernelMapping(AppKernelDb $db)
+    private function getAppKernelMapping(\AppKernel\AppKernelDb $db)
     {
         $appKernelDefs = $db->loadAppKernelDefinitions();
         $akList = array();
@@ -1369,7 +1369,7 @@ class AppKernelsController extends BaseController
         return $resourceList;
     }
 
-    public function getAppKernelSuccessRate(Request $req, Application $app)
+    public function getAppKernelSuccessRate(Request $req)
     {
         $response = null;
 
@@ -1673,11 +1673,10 @@ or "Show Details of Successful Tasks" options to see details on tasks';
      * @throws Exception if there is a problem instantiating \DateTime objects.
      * @throws Exception if the user making the request is not a Center [Director|Staff]
      */
-    #[CenterRelatedRequired]
     #[Route('/performance_map/raw', methods: ["GET"])]
     public function getRawPerformanceMap(Request $request): Response
     {
-        $user = $this->getXDUser();
+        $user = $this->authorize($request);
 
         // We need to ensure that only Center Director / Center Staff users are authorized to
         // utilize this endpoint. Note, we do not utilize the `requirements` parameter of the above
@@ -1737,13 +1736,9 @@ or "Show Details of Successful Tasks" options to see details on tasks';
             foreach($perfMap->perfMap['runsStatus'] as $resource => $runData) {
                 foreach($runData as $appKernel => $nodeCountData) {
 
-                    // Values that we'll be collecting / summing by node count & date.
                     $values = array();
                     foreach($nodeCountData as $nodeCount => $byDateData) {
                         foreach($byDateData as $date => $runInfo) {
-
-                            // Now that we've reached the data level, initialize or add in the data
-                            // for the columns that we're interested in.
                             foreach($valueCols as $valueCol) {
                                 if (!isset($values[$valueCol])) {
                                     $values[$valueCol] = 0;

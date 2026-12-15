@@ -15,6 +15,8 @@ class AppKernelController extends BaseController
     #[Route('/internal_dashboard/controllers/app_kernel.php')]
     public function index(Request $request): Response
     {
+        $user = $this->authorize($request);
+
         $operation = $this->getStringParam($request, 'operation', true);
 
         switch ($operation) {

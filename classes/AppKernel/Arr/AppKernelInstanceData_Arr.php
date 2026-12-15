@@ -1,5 +1,7 @@
 <?php
-namespace CCR\AppKernel;
+namespace AppKernel\Arr;
+
+use AppKernel\AppKernelInstanceData;
 
 // ================================================================================
 // Extend the AppKernelInstanceData class to include information specific to

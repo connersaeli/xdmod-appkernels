@@ -1,6 +1,6 @@
 <?php
 
-namespace CCR\AppKernel\ProblemDetector;
+namespace AppKernel\ProblemDetector;
 
 class AppKernelLevel
 {

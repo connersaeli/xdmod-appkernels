@@ -1,5 +1,5 @@
 <?php
-namespace CCR\AppKernel;
+namespace AppKernel;
 
 // --------------------------------------------------------------------------------
 // Define an interface that all applicaiton kernel parser classes must implement
@@ -12,6 +12,8 @@ namespace CCR\AppKernel;
 // Explorer/Parser combination.
 // --------------------------------------------------------------------------------
 
+use AppKernel\AppKernelInstanceData;
+use AppKernel\InstanceData;
 use Psr\Log\LoggerInterface;
 
 interface iAppKernelParser

@@ -1,11 +1,16 @@
 <?php
-namespace CCR\AppKernel;
+namespace AppKernel\Arr;
+
+use AppKernel\AppKernelException;
+use AppKernel\AppKernelInstanceData;
+use AppKernel\InstanceData;
+use AppKernel\iAppKernelParser;
 use \Exception, \SimpleXmlElement;
 use libXMLError;
 use Psr\Log\LoggerInterface;
 
 // ================================================================================
-// Parse data returned by the associated app kernel explorer (ArrExplorer)
+// Parse data returned by the associated app kernel explorer (Explorer)
 // and populate the InstanceData object.  Data will be contained in an
 // AppKernelInstanceData object and will contain a data member with raw data to
 // be parsed plus any additional fields specific to this Explorer/Parser
@@ -13,7 +18,7 @@ use Psr\Log\LoggerInterface;
 
 // --------------------------------------------------------------------------------
 
-class ArrParser implements iAppKernelParser
+class Parser implements iAppKernelParser
 {
     /**
      * @var LoggerInterface
@@ -22,14 +27,14 @@ class ArrParser implements iAppKernelParser
 
   public static function factory(array $config = NULL, LoggerInterface $logger = NULL)
   {
-    return new ArrParser($config, $logger);
+    return new Parser($config, $logger);
   }
 
   // -------------------------------------------------------------------------
   // Private constructor so this class cannot be instantiated
   // -------------------------------------------------------------------------
 
-  private function __construct(array $config = NULL, LoggerInterface $logger)
+  public function __construct(array $config = NULL, LoggerInterface $logger)
   {
     $this->logger = $logger;
   }
@@ -162,7 +167,7 @@ class ArrParser implements iAppKernelParser
       throw new AppKernelException($msg, AppKernelException::UnknownType);
     }  // if ( NULL === $reporterType )
 
-    $bodyParserClass = "AppKernel\\IncaParser_" . $reporterType;
+    $bodyParserClass = "AppKernel\\Arr\\IncaParser_" . $reporterType;
     $bodyParserClassFile = "IncaParser_" . $reporterType . ".php";
     require_once($bodyParserClassFile);
 
@@ -222,4 +227,4 @@ class ArrParser implements iAppKernelParser
 
     return $msg;
   }
-}  // class ArrParser
+}

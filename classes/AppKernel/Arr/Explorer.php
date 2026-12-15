@@ -1,18 +1,13 @@
 <?php
 
-namespace CCR\AppKernel;
+namespace AppKernel\Arr;
 
-//require_once __DIR__.'/../../../configuration/linker.php';
-
+use AppKernel\iAppKernelExplorer;
 use CCR\DB;
 use Exception;
 use Psr\Log\LoggerInterface;
 
-//use XDUser;
-
-require_once("AppKernelInstanceData_Arr.php");
-
-class ArrExplorer implements iAppKernelExplorer
+class Explorer implements iAppKernelExplorer
 {
   // Optional PEAR::Log for logging messages
     /**
@@ -41,7 +36,7 @@ class ArrExplorer implements iAppKernelExplorer
 
   public static function factory(array $config, LoggerInterface $logger = NULL)
   {
-    return new ArrExplorer($config, $logger);
+    return new Explorer($config, $logger);
   }  // factory()
 
   // -------------------------------------------------------------------------
@@ -50,7 +45,7 @@ class ArrExplorer implements iAppKernelExplorer
   // @throws Exception if there was an error establishing the database connection.
   // -------------------------------------------------------------------------
 
-  private function __construct(array $config, LoggerInterface $logger = NULL)
+  public function __construct(array $config, LoggerInterface $logger = NULL)
   {
     $this->add_supremm_metrix = ( isset($config['add_supremm_metrix'])
                  ? $config['add_supremm_metrix']
@@ -550,4 +545,4 @@ class ArrExplorer implements iAppKernelExplorer
 
   }  // optionsToString()
 
-}  // class ArrExplorer
+}

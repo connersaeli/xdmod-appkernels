@@ -2197,8 +2197,8 @@ class AppKernelDb
         // The metric didn't exist, add it to the database and internal data
         // structures.
 
-        $sql = "INSERT INTO metric (name, unit, guid) VALUES (?,?,?)";
-        $params = array($metric->name, $metric->unit, $guid);
+        $sql = "INSERT INTO metric (name, short_name, unit, guid) VALUES (?, ?, ?, ?)";
+        $params = array($metric->name, '', $metric->unit, $guid);
         $this->logger->debug("$sql  " . print_r($params, 1));
         $this->db->execute($sql, $params);
         $metricId = $this->db->handle()->lastInsertId();
@@ -2710,11 +2710,11 @@ class AppKernelDb
         $metricAttributes = explode("\n", file_get_contents($metricsPath));
         foreach ($metricAttributes as $metricAttribute) {
             $metricName = null;
-            $larger = true;
+            $larger = 1;
             $attr = explode(',', $metricAttribute);
 
             if (isset($attr[2]) && strlen($attr[2]) > 0) {
-                $larger = substr($attr[2], 0, 1) != 'S';
+                $larger = (substr($attr[2], 0, 1) != 'S') ? 1 : 0;
             }
             if (isset($attr[1]) && $attr[1] !== '') {
                 $metricName = strtolower($attr[1]);
@@ -2726,7 +2726,7 @@ class AppKernelDb
         //figure out the remaining metrics' larger/smaller property
         foreach ($metricsLookupById as $metric_id => $metric) {
             if (!isset($largerAttributeMap[$metric['name']])) {
-                $largerAttributeMap[$metric['name']] = strcasecmp($metric['unit'], 'second') === 0 ? false : true;
+                $largerAttributeMap[$metric['name']] = strcasecmp($metric['unit'], 'second') === 0 ? 0 : 1;
             }
         }
         $this->db->execute('truncate table metric_attribute');
