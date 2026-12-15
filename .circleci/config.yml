@@ -68,7 +68,7 @@ jobs:
       - store_artifacts:
           path: /var/log/php_errors.log
       - store_test_results:
-          path: /xdmod-appkernels/shippable/
+          path: ~/project/shippable/
 
 workflows:
   full-build:
