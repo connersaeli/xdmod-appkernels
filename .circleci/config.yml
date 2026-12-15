@@ -68,7 +68,7 @@ jobs:
       - store_artifacts:
           path: /var/log/php_errors.log
       - store_test_results:
-          path: ~/project/shippable/
+          path: ~/project/shippable/testresults
 
 workflows:
   full-build:
