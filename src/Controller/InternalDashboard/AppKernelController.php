@@ -4,6 +4,7 @@ namespace CCR\Controller\InternalDashboard;
 
 use CCR\Controller\BaseController;
 use CCR\Controller\DB;
+use CCR\Security\Attributes\MustBeLoggedIn;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -12,10 +13,11 @@ use Symfony\Component\Routing\Attribute\Route;
  */
 class AppKernelController extends BaseController
 {
+    #[MustBeLoggedIn]
     #[Route('/internal_dashboard/controllers/app_kernel.php')]
     public function index(Request $request): Response
     {
-        $user = $this->authorize($request);
+        $user = $this->getXDUser();
 
         $operation = $this->getStringParam($request, 'operation', true);
 

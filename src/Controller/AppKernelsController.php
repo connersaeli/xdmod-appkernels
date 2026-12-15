@@ -6,6 +6,8 @@ use AppKernel\PerformanceMap;
 use AppKernel\Report;
 use CCR\DB;
 use CCR\Log;
+use CCR\Security\Attributes\MgrRequired;
+use CCR\Security\Attributes\CenterRelatedRequired;
 use DataWarehouse\Access\MetricExplorer;
 use DateTime;
 use Exception;
@@ -695,11 +697,10 @@ class AppKernelsController extends BaseController
      *                              success: A boolean indicating if the call was successful.
      *                              message: A human-readable message about what occurred.
      */
+    #[MgrRequired]
     #[Route('/control_regions', methods: ["PUT"])]
     public function createOrUpdateControlRegions(Request $request, bool $update = true): Response
     {
-        $this->authorize($request, array(ROLE_ID_MANAGER));
-
         // Get an app kernel database connection.
         $db = new AppKernelDb($this->dbLogger);
 
@@ -756,11 +757,10 @@ class AppKernelsController extends BaseController
      *                              success: A boolean indicating if the call was successful.
      *                              message: A human-readable message about what occurred.
      */
+    #[MgrRequired]
     #[Route('/control_regions', methods: ['DELETE'])]
     public function deleteControlRegions(Request $request): Response
     {
-        $this->authorize($request, array(ROLE_ID_MANAGER));
-
         // Get an app kernel database connection.
         $db = new AppKernelDb($this->dbLogger);
 
@@ -1672,19 +1672,11 @@ or "Show Details of Successful Tasks" options to see details on tasks';
      * @throws Exception if there is a problem instantiating \DateTime objects.
      * @throws Exception if the user making the request is not a Center [Director|Staff]
      */
+    #[CenterRelatedRequired]
     #[Route('/performance_map/raw', methods: ["GET"])]
     public function getRawPerformanceMap(Request $request): Response
     {
-        $user = $this->authorize($request);
-
-        // We need to ensure that only Center Director / Center Staff users are authorized to
-        // utilize this endpoint. Note, we do not utilize the `requirements` parameter of the above
-        // `authorize` call because it utilizes `XDUser::hasAcls` which only checks if the user has
-        // *all* of the supplied acls, not any of the supplied acls.
-        if ( ! ( $user->hasAcl(ROLE_ID_CENTER_DIRECTOR) ||  $user->hasAcl(ROLE_ID_CENTER_STAFF) ||
-            $user->hasAcl(ROLE_ID_DEVELOPER)  ||  $user->hasAcl(ROLE_ID_PROGRAM_OFFICER) ) ) {
-            throw  new UnauthorizedHttpException('xdmod', "Unable to complete action. User is not authorized.");
-        }
+        $user = $this->getXDUser();
 
         $startDate = $this->getStringParam($request, 'start_date', true);
         if ($startDate !== null) {

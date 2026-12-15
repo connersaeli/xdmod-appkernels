@@ -12,10 +12,11 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class DataExplorerController extends BaseController
 {
+    #[MustBeLoggedIn]
     #[Route('/controllers/data_explorer.php', methods: ["GET", "POST"])]
     public function index(Request $request): Response
     {
-        $user = $this->authorize($request);
+        $user = $this->getXDUser();
 
         $operation = $this->getStringParam($request, 'operation', true);
 
