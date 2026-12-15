@@ -2714,7 +2714,7 @@ class AppKernelDb
             $attr = explode(',', $metricAttribute);
 
             if (isset($attr[2]) && strlen($attr[2]) > 0) {
-                $larger = substr($attr[2], 0, 1) != 'S';
+                $larger = (substr($attr[2], 0, 1) != 'S') ? 1 : 0;
             }
             if (isset($attr[1]) && $attr[1] !== '') {
                 $metricName = strtolower($attr[1]);
