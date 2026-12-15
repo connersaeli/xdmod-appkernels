@@ -14,7 +14,8 @@
     },
     "commands": {
         "pre_build": [
-            "find . -type f -name .eslintrc.json -delete"
+            "find . -type f -name .eslintrc.json -delete",
+            "composer install"
         ]
     },
     "file_maps": {
