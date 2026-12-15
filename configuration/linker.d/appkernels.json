@@ -1,6 +1,7 @@
 {
   "+include_dirs": [
     "classes/AppKernel",
+    "classes/AppKernel/Arr",
     "classes"
   ]
 }
