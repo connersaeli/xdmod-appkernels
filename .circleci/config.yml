@@ -68,7 +68,7 @@ jobs:
       - store_artifacts:
           path: /var/log/php_errors.log
       - store_test_results:
-          path: ~/phpunit
+          path: /xdmod-appkernels/shippable/
 
 workflows:
   full-build:
