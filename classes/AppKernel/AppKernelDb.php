@@ -2726,7 +2726,7 @@ class AppKernelDb
         //figure out the remaining metrics' larger/smaller property
         foreach ($metricsLookupById as $metric_id => $metric) {
             if (!isset($largerAttributeMap[$metric['name']])) {
-                $largerAttributeMap[$metric['name']] = strcasecmp($metric['unit'], 'second') === 0 ? false : true;
+                $largerAttributeMap[$metric['name']] = strcasecmp($metric['unit'], 'second') === 0 ? 0 : 1;
             }
         }
         $this->db->execute('truncate table metric_attribute');
