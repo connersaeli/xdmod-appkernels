@@ -2710,7 +2710,7 @@ class AppKernelDb
         $metricAttributes = explode("\n", file_get_contents($metricsPath));
         foreach ($metricAttributes as $metricAttribute) {
             $metricName = null;
-            $larger = true;
+            $larger = 1;
             $attr = explode(',', $metricAttribute);
 
             if (isset($attr[2]) && strlen($attr[2]) > 0) {
