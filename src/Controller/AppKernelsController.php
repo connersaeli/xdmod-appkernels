@@ -6,7 +6,6 @@ use AppKernel\PerformanceMap;
 use AppKernel\Report;
 use CCR\DB;
 use CCR\Log;
-use CCR\Security\Helpers\Tokens;
 use DataWarehouse\Access\MetricExplorer;
 use DateTime;
 use Exception;
@@ -46,9 +45,9 @@ class AppKernelsController extends BaseController
 
     private $dbLogger;
 
-    public function __construct(LoggerInterface $logger, Environment $twig, Tokens $tokenHelper, ContainerBagInterface $parameters)
+    public function __construct(LoggerInterface $logger, Environment $twig, ContainerBagInterface $parameters)
     {
-        parent::__construct($logger, $twig, $tokenHelper, $parameters);
+        parent::__construct($logger, $twig, $parameters);
         $this->dbLogger = Log::factory('rest.logger.db', array(
             'console' => false,
             'file' => false,
