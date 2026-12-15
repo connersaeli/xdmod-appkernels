@@ -2197,8 +2197,8 @@ class AppKernelDb
         // The metric didn't exist, add it to the database and internal data
         // structures.
 
-        $sql = "INSERT INTO metric (name, unit, guid) VALUES (?,?,?)";
-        $params = array($metric->name, $metric->unit, $guid);
+        $sql = "INSERT INTO metric (name, short_name, unit, guid) VALUES (?, ?, ?, ?)";
+        $params = array($metric->name, '', $metric->unit, $guid);
         $this->logger->debug("$sql  " . print_r($params, 1));
         $this->db->execute($sql, $params);
         $metricId = $this->db->handle()->lastInsertId();
